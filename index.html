@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>จิ้มจุ่ม ORIPA | Prize & POS Management Suite</title>
+    <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/kritsada-thp/Oripa/main/asset/S__24289285.jpg">
+    <style>
+        /* ปรับให้ลื่นไหลและรองรับการแสดงผลเต็มหน้าจอ */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <iframe
+        id="mainApp"
+        src="https://script.google.com/macros/s/AKfycbwjAm5s68Lo9OvG881MaUBJc1EoAKYSD_Ovn9PudSPT449UvSp3EYgp1TqADmkEO5Rh/exec"
+        allow="geolocation; microphone; camera; clipboard-read; clipboard-write; fullscreen"
+        sandbox="allow-top-navigation allow-scripts allow-popups allow-forms allow-same-origin allow-downloads allow-modals"
+    ></iframe>
+
+    <script>
+        // Logic: บังคับให้ iframe โฟกัสหน้าเว็บเพื่อให้ใช้งานได้ราบรื่น
+        const iframe = document.getElementById('mainApp');
+
+        // ตรวจสอบเมื่อโหลดเสร็จ ให้โฟกัสไปที่เนื้อหาข้างในทันที
+        iframe.onload = function() {
+            console.log("ORIPA Apps Script Loaded Successfully");
+            try {
+                iframe.contentWindow.focus();
+            } catch (e) {}
+        };
+
+        // ป้องกันอาการหน้าขาวหรือค้าง (Fallback)
+        setTimeout(() => {
+            if (!iframe.src) {
+                iframe.src = iframe.src;
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
